@@ -1,535 +1,501 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>JBP — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caleb Jeffery Teye, petroleum engineer and Python developer</title>
+<meta name="description" content="Caleb Jeffery Teye is a petroleum engineer in London who builds software, including MARLIN, a sanctions screening tool for maritime responders.">
+<meta property="og:title" content="Caleb Jeffery Teye">
+<meta property="og:description" content="I work with pipes. One of them is a saxophone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://je-ffdev.github.io/New-Portfolio/">
+<meta name="theme-color" content="#C9DDD3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 3v15a7 7 0 0 0 14 0v-5' fill='none' stroke='%23122B27' stroke-width='9'/%3E%3Cpath d='M9 3v15a7 7 0 0 0 14 0v-5' fill='none' stroke='%23D9A02B' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,500..850&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0b0d0f;
-    --surface: #111416;
-    --card: #161a1d;
-    --border: #252a2e;
-    --accent: #e8c547;
-    --accent2: #4fc3a1;
-    --text: #e2e6ea;
-    --muted: #7a8390;
-    --serif: 'DM Serif Display', serif;
-    --mono: 'IBM Plex Mono', monospace;
-    --sans: 'Syne', sans-serif;
-  }
+:root {
+  --panel: #C9DDD3;      /* control-room green */
+  --ink: #122B27;
+  --soft: #35514B;
+  --line: #9DBBAE;
+  --water: #2E7D4F;
+  --air: #6FB1CF;
+  --acid: #8463A8;
+  --oil: #7C4A25;
+  --gas: #D9A02B;
+  --gutter: 132px;
+  --display: "Anybody", "Arial Black", sans-serif;
+  --body: "Atkinson Hyperlegible Next", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--panel); color: var(--ink); font: 400 1.125rem/1.6 var(--body); }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 5; background: var(--ink); color: var(--panel); padding: 10px 16px; }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: var(--sans); overflow-x: hidden; cursor: none; }
+.page { position: relative; max-width: 1240px; margin: 0 auto; }
+#pipe { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.page > header, .page > main { position: relative; }
 
-  .cursor { position: fixed; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transition: transform 0.15s ease; mix-blend-mode: difference; }
-  .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 9998; transition: all 0.25s ease; opacity: 0.5; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 28px 40px; font-weight: 600; }
+.top nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.top a { text-decoration: none; }
+.top a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
-  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9997; opacity: 0.3; }
+.hero { padding: 72px 40px 190px; }
+h1 { font: 800 clamp(2.6rem, 8.1vw, 6.6rem)/.98 var(--display); font-stretch: 112%; letter-spacing: -.025em; text-wrap: balance; }
+.hero p { max-width: 38em; margin-top: 36px; font-size: 1.3rem; line-height: 1.5; }
 
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 4rem; border-bottom: 1px solid transparent; transition: border-color 0.3s, background 0.3s; }
-  nav.scrolled { background: rgba(11,13,15,0.9); backdrop-filter: blur(12px); border-color: var(--border); }
-  .nav-logo { font-family: var(--mono); font-size: 0.85rem; color: var(--accent); letter-spacing: 0.1em; }
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-  .nav-links a { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--accent); }
+section { padding: 130px 40px 150px var(--gutter); }
+section.right { padding-left: 40px; padding-right: var(--gutter); }
+h2 { font: 750 clamp(1.9rem, 4.2vw, 3.3rem)/1.06 var(--display); letter-spacing: -.02em; text-wrap: balance; max-width: 17em; }
+h3 { font: 700 1.3rem/1.25 var(--display); letter-spacing: -.005em; }
+.lead { max-width: 37em; margin-top: 24px; font-size: 1.2rem; }
+.more { max-width: 37em; margin-top: 18px; }
 
-  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
-  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(78,195,161,0.06) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(232,197,71,0.05) 0%, transparent 60%); }
-  .pipeline-deco { position: absolute; right: 0; top: 0; bottom: 0; width: 55%; opacity: 0.07; pointer-events: none; }
-  .hero-content { position: relative; z-index: 2; animation: fadeUp 1s ease both; }
-  .hero-tag { font-family: var(--mono); font-size: 0.72rem; color: var(--accent2); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
-  .hero-tag::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--accent2); }
-  h1 { font-family: var(--serif); font-size: clamp(3rem, 5vw, 5.5rem); line-height: 1.05; color: var(--text); margin-bottom: 0.25rem; }
-  h1 em { color: var(--accent); font-style: italic; }
-  .hero-subtitle { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-top: 1.5rem; max-width: 480px; line-height: 1.8; }
-  .hero-ctas { display: flex; gap: 1rem; margin-top: 3rem; flex-wrap: wrap; }
-  .btn { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem 2rem; border: 1px solid; text-decoration: none; transition: all 0.2s ease; display: inline-block; }
-  .btn-primary { background: var(--accent); color: #0b0d0f; border-color: var(--accent); }
-  .btn-primary:hover { background: transparent; color: var(--accent); }
-  .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
-  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.marlin figure { margin-top: 48px; }
+.marlin img { width: 100%; aspect-ratio: 16 / 8.6; object-fit: cover; object-position: top; border: 5px solid var(--ink); }
+figcaption { margin-top: 14px; max-width: 44em; color: var(--soft); }
+.button { display: inline-block; margin-top: 30px; padding: 13px 24px; background: var(--ink); color: #fff; font: 600 1.05rem/1.3 var(--body); text-decoration: none; border: 0; cursor: pointer; }
+.button:hover { background: var(--water); }
 
-  .stats-strip { display: flex; gap: 0; margin-top: 4rem; border-top: 1px solid var(--border); padding-top: 2rem; }
-  .stat { flex: 1; padding-right: 2rem; border-right: 1px solid var(--border); margin-right: 2rem; }
-  .stat:last-child { border-right: none; }
-  .stat-num { font-family: var(--serif); font-size: 2.2rem; color: var(--accent); line-height: 1; }
-  .stat-label { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.4rem; }
+.tools { margin-top: 48px; }
+.tools li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 8px 40px; padding: 26px 0; border-top: 2px solid var(--line); }
+.tools p + p { margin-top: 8px; }
+.year { margin-top: 4px; color: var(--soft); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 600; }
 
-  .hero-visual { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; animation: fadeUp 1s 0.3s ease both; }
-  .terminal { width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.02); }
-  .terminal-bar { background: var(--surface); padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border); }
-  .dot { width: 10px; height: 10px; border-radius: 50%; }
-  .dot-r { background: #ff5f57; } .dot-y { background: #febc2e; } .dot-g { background: #28c840; }
-  .terminal-title { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-left: auto; margin-right: auto; }
-  .terminal-body { padding: 1.5rem; font-family: var(--mono); font-size: 0.78rem; line-height: 1.9; }
-  .t-muted { color: var(--muted); } .t-green { color: var(--accent2); } .t-yellow { color: var(--accent); } .t-white { color: var(--text); }
-  .blink { display: inline-block; width: 8px; height: 14px; background: var(--accent); vertical-align: middle; animation: blink 1s step-end infinite; }
+.patches { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; margin-top: 48px; }
+.patches p { margin-top: 12px; }
 
-  section { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
-  .section-label { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
-  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-  h2 { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.15; margin-bottom: 3.5rem; max-width: 600px; }
+.jobs { margin-top: 56px; }
+.jobs > div { position: relative; display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 4px 32px; padding-bottom: 40px; }
+.jobs dt { color: var(--soft); font-weight: 600; }
+.jobs p { margin-top: 8px; max-width: 37em; }
+.study { margin-top: 24px; padding-top: 36px; border-top: 2px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; }
+.study ul { margin-top: 12px; }
+.study li + li { margin-top: 10px; }
 
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .about-text p { color: var(--muted); line-height: 1.85; font-size: 0.95rem; margin-bottom: 1.2rem; }
-  .about-text p strong { color: var(--text); font-weight: 600; }
-  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  .skill-pill { background: var(--card); border: 1px solid var(--border); padding: 0.65rem 1rem; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem; }
-  .skill-pill:hover { border-color: var(--accent2); color: var(--accent2); }
-  .skill-pill::before { content: '▹'; color: var(--accent); font-size: 0.6rem; }
+.play { padding-bottom: 60px; }
+.stage { position: relative; height: 640px; margin-top: 40px; }
+.controls { position: absolute; left: 300px; bottom: 70px; width: 22em; }
+#said { min-height: 4.8em; margin-top: 16px; }
+.piano { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px 56px; align-items: center; margin-top: 70px; }
+.piano p { margin-top: 12px; min-height: 3.2em; }
+.keys { position: relative; display: flex; height: 230px; border: 5px solid var(--ink); background: var(--ink); gap: 3px; touch-action: manipulation; user-select: none; }
+.keys button { padding: 0; border: 0; cursor: pointer; }
+.white { flex: 1; background: #fff; }
+.white.on { background: var(--gas); }
+.black { position: absolute; top: 0; width: 6.2%; height: 60%; background: var(--ink); transform: translateX(-50%); }
+.black.on { background: var(--oil); }
+.keys button:focus-visible { outline: 4px solid var(--water); outline-offset: -6px; }
 
-  .timeline { position: relative; padding-left: 2rem; }
-  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
-  .timeline-item { position: relative; margin-bottom: 3rem; padding-left: 2rem; opacity: 0; transform: translateX(-20px); transition: all 0.5s ease; }
-  .timeline-item.visible { opacity: 1; transform: translateX(0); }
-  .timeline-item::before { content: ''; position: absolute; left: -2.4rem; top: 0.4rem; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent); }
-  .tl-date { font-family: var(--mono); font-size: 0.65rem; color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
-  .tl-title { font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
-  .tl-org { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-bottom: 0.75rem; }
-  .tl-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.75; }
+.contact { padding: 110px 40px 70px; }
+.contact .address { display: inline-block; margin-top: 30px; font: 700 clamp(1.15rem, 3.6vw, 2.5rem)/1.2 var(--display); letter-spacing: -.015em; overflow-wrap: anywhere; }
+.contact .links { margin-top: 26px; gap: 8px 30px; }
+footer { padding: 0 40px 48px; color: var(--soft); }
+footer p { max-width: 44em; font-size: 1rem; }
 
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-  .project-card { background: var(--card); border: 1px solid var(--border); padding: 2rem; transition: all 0.3s ease; position: relative; overflow: hidden; text-decoration: none; display: block; color: inherit; }
-  .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
-  .project-card:hover { border-color: rgba(232,197,71,0.2); transform: translateY(-4px); }
-  .project-card:hover::before { transform: scaleX(1); }
-  .project-icon { font-size: 1.5rem; margin-bottom: 1rem; }
-  .project-title { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; color: var(--text); margin-bottom: 0.75rem; line-height: 1.4; }
-  .project-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.25rem; }
-  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .tag { font-family: var(--mono); font-size: 0.62rem; padding: 0.25rem 0.6rem; background: rgba(232,197,71,0.08); border: 1px solid rgba(232,197,71,0.15); color: var(--accent); letter-spacing: 0.05em; }
-  .tag-live { background: rgba(79,195,161,0.08); border-color: rgba(79,195,161,0.2); color: var(--accent2); }
-  .project-link { font-family: var(--mono); font-size: 0.65rem; color: var(--accent2); letter-spacing: 0.08em; margin-top: 1rem; display: block; }
-
-  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  .edu-card { background: var(--card); border: 1px solid var(--border); padding: 2rem; position: relative; }
-  .edu-degree { font-family: var(--serif); font-size: 1.1rem; color: var(--text); margin-bottom: 0.5rem; line-height: 1.3; }
-  .edu-school { font-family: var(--mono); font-size: 0.7rem; color: var(--accent2); letter-spacing: 0.08em; margin-bottom: 0.75rem; }
-  .edu-detail { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
-  .edu-badge { position: absolute; top: 1.5rem; right: 1.5rem; font-family: var(--mono); font-size: 0.6rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border); color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
-
-  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-  .cert-card { background: var(--card); border: 1px solid var(--border); padding: 1.75rem; position: relative; transition: all 0.3s ease; text-decoration: none; display: block; color: inherit; }
-  .cert-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
-  .cert-card:hover { border-color: rgba(232,197,71,0.25); transform: translateY(-3px); }
-  .cert-card:hover::before { transform: scaleX(1); }
-  .cert-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-  .cert-badge { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; padding: 0.3rem 0.75rem; font-weight: 500; }
-  .cert-badge.kaggle { background: rgba(32,180,226,0.12); border: 1px solid rgba(32,180,226,0.25); color: #20b4e2; }
-  .cert-badge.fcc { background: rgba(79,195,161,0.1); border: 1px solid rgba(79,195,161,0.2); color: var(--accent2); }
-  .cert-date { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
-  .cert-title { font-family: var(--sans); font-weight: 600; font-size: 0.92rem; color: var(--text); margin-bottom: 0.6rem; line-height: 1.4; }
-  .cert-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
-  .cert-verified { font-family: var(--mono); font-size: 0.62rem; color: var(--accent2); }
-
-  .contact-section { text-align: center; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 7rem 4rem; max-width: 100%; }
-  .contact-section h2 { margin: 0 auto 1rem; text-align: center; }
-  .contact-sub { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-bottom: 3rem; }
-  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-
-  footer { text-align: center; padding: 2rem 4rem; font-family: var(--mono); font-size: 0.65rem; color: var(--muted); border-top: 1px solid var(--border); letter-spacing: 0.08em; }
-  .full-divider { height: 1px; background: var(--border); width: 100%; }
-
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-  .fade-in { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
-  .fade-in.visible { opacity: 1; transform: none; }
-
-  @media (max-width: 768px) {
-    nav { padding: 1.2rem 1.5rem; }
-    .nav-links { display: none; }
-    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
-    .hero-visual { display: none; }
-    section { padding: 4rem 1.5rem; }
-    .about-grid, .edu-grid { grid-template-columns: 1fr; }
-    .stats-strip { flex-wrap: wrap; }
-    .contact-section { padding: 4rem 1.5rem; }
-  }
+@media (max-width: 820px) {
+  :root { --gutter: 58px; }
+  body { font-size: 1.0625rem; }
+  .top { padding: 20px; }
+  .top nav { gap: 8px 18px; }
+  .hero { padding: 40px 20px 130px; }
+  .hero p { font-size: 1.15rem; margin-top: 26px; }
+  section, section.right { padding: 70px 20px 80px var(--gutter); }
+  .tools li, .patches, .study, .jobs > div { grid-template-columns: minmax(0, 1fr); }
+  .marlin img { aspect-ratio: 4 / 3; object-position: 16% 0; }
+  .play { padding-bottom: 40px; }
+  .stage { height: auto; padding-top: 450px; margin-top: 30px; }
+  .controls { position: static; width: auto; }
+  .piano { grid-template-columns: minmax(0, 1fr); margin: 30px 0 0 calc(20px - var(--gutter)); }
+  .keys { height: 170px; }
+  .contact { padding: 60px 20px 50px; }
+  footer { padding: 0 20px 36px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page" id="page">
+<svg id="pipe" aria-hidden="true"></svg>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<header class="top">
+  <a href="#main">Caleb Jeffery Teye</a>
+  <nav aria-label="Main">
+    <a href="#marlin">MARLIN</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-<nav id="nav">
-  <span class="nav-logo">JBP_</span>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#certificates">Certificates</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
+<main id="main">
 <div class="hero">
-  <div class="hero-bg"></div>
-  <svg class="pipeline-deco" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="50" y="100" width="500" height="12" rx="6" fill="#4fc3a1"/>
-    <rect x="50" y="100" width="12" height="400" rx="6" fill="#4fc3a1"/>
-    <rect x="50" y="500" width="300" height="12" rx="6" fill="#4fc3a1"/>
-    <rect x="338" y="400" width="12" height="112" rx="6" fill="#4fc3a1"/>
-    <rect x="338" y="400" width="200" height="12" rx="6" fill="#4fc3a1"/>
-    <rect x="526" y="100" width="12" height="312" rx="6" fill="#4fc3a1"/>
-    <circle cx="50" cy="100" r="16" fill="none" stroke="#e8c547" stroke-width="2"/>
-    <circle cx="338" cy="500" r="16" fill="none" stroke="#e8c547" stroke-width="2"/>
-    <circle cx="526" cy="400" r="16" fill="none" stroke="#4fc3a1" stroke-width="2"/>
-    <rect x="200" y="180" width="80" height="50" rx="4" fill="none" stroke="#e8c547" stroke-width="1.5"/>
-    <rect x="400" y="180" width="80" height="50" rx="4" fill="none" stroke="#4fc3a1" stroke-width="1.5"/>
-    <rect x="120" y="350" width="80" height="50" rx="4" fill="none" stroke="#e8c547" stroke-width="1.5"/>
-  </svg>
-
-  <div class="hero-content">
-    <p class="hero-tag">Engineering · Data · Energy</p>
-    <h1>J<br><em>Builds</em><br>Projects</h1>
-    <p class="hero-subtitle">
-      Petroleum Engineer turned energy-data analyst. Bridging process simulation,
-      decarbonization research, and quantitative thinking — with Python as the connective tissue.
-    </p>
-    <div class="hero-ctas">
-      <a href="mailto:jeffdev.mgmt@gmail.com" class="btn btn-primary">Get in Touch</a>
-      <a href="https://www.linkedin.com/in/calebjeffery" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
-    </div>
-    <div class="stats-strip">
-      <div class="stat">
-        <div class="stat-num">86%</div>
-        <div class="stat-label">Pentane recovery improvement</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">48%</div>
-        <div class="stat-label">Illegal export reduction</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">6+</div>
-        <div class="stat-label">Projects & publications</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="hero-visual">
-    <div class="terminal">
-      <div class="terminal-bar">
-        <div class="dot dot-r"></div>
-        <div class="dot dot-y"></div>
-        <div class="dot dot-g"></div>
-        <span class="terminal-title">jbp@portfolio ~ profile.py</span>
-      </div>
-      <div class="terminal-body">
-        <span class="t-muted"># Engineer. Analyst. Builder.</span><br><br>
-        <span class="t-green">profile</span> <span class="t-muted">=</span> {<br>
-        &nbsp;&nbsp;<span class="t-yellow">"name"</span>: <span class="t-white">"J Builds Projects"</span>,<br>
-        &nbsp;&nbsp;<span class="t-yellow">"location"</span>: <span class="t-white">"London, UK 🇬🇧"</span>,<br>
-        &nbsp;&nbsp;<span class="t-yellow">"degree"</span>: <span class="t-white">"MSc Oil & Gas"</span>,<br>
-        &nbsp;&nbsp;<span class="t-yellow">"focus"</span>: [<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;<span class="t-white">"Energy Transition"</span>,<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;<span class="t-white">"CCUS Research"</span>,<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;<span class="t-white">"Data Analytics"</span>,<br>
-        &nbsp;&nbsp;],<br>
-        &nbsp;&nbsp;<span class="t-yellow">"tools"</span>: [<span class="t-white">"Python"</span>, <span class="t-white">"HYSYS"</span>, <span class="t-white">"SQL"</span>],<br>
-        &nbsp;&nbsp;<span class="t-yellow">"open_to"</span>: <span class="t-white">"Investment Research"</span><br>
-        }<br><br>
-        <span class="t-muted">$</span> <span class="t-green">run</span> profile.py <span class="blink"></span>
-      </div>
-    </div>
-  </div>
+  <h1>I work with pipes. One of them is a saxophone.</h1>
+  <p>I'm Caleb, a petroleum engineer in London who builds software. I've modelled a gas plant and CO₂ pipelines. Now I'm building a tool that tells maritime responders exactly which ship they're dealing with.</p>
 </div>
 
-<div class="full-divider"></div>
+<section class="marlin" id="marlin" data-pipe="water">
+  <h2>A ship can change its name. Its IMO number stays put.</h2>
+  <p class="lead">MARLIN checks a vessel against US, UK, EU and UN sanctions lists, compares that with what the ship is broadcasting, and explains the risk in plain language before a response crew commits.</p>
+  <p class="more">It's a working prototype. I'm looking for design partners who work at sea, in response or in maritime risk. It's free, and the first conversation takes 20 minutes.</p>
+  <a class="button" href="https://je-ffdev.github.io/marlin-site/">See how MARLIN works</a>
+  <figure>
+    <img src="assets/marlin-identify.jpg" width="1600" height="1076" alt="MARLIN assessing a tanker broadcasting as MOCHA. It scores 76 out of 100, high risk, with two confirmed sanctions listings.">
+    <figcaption>This tanker introduced itself as MOCHA. Its IMO number is on the sanctions lists as FACCA. Awkward.</figcaption>
+  </figure>
+</section>
 
-<!-- ABOUT -->
-<section id="about">
-  <p class="section-label fade-in">01 — About</p>
-  <h2 class="fade-in">Engineering depth meets <em style="font-family:var(--serif);font-style:italic;color:var(--accent)">analytical curiosity</em></h2>
-  <div class="about-grid">
-    <div class="about-text fade-in">
-      <p>I'm a petroleum engineering graduate from <strong>KNUST, Ghana</strong>, currently pursuing an MSc in Oil & Gas with Energy Management at the <strong>University of East London</strong>. My work sits at the intersection of process simulation, decarbonization policy, and data-driven decision making.</p>
-      <p>I started with thermodynamics and computational engineering, then expanded into <strong>Python scripting, data analytics (Coursera/Kaggle), and web development (freeCodeCamp)</strong> — building a toolkit that spans the technical and analytical.</p>
-      <p>When I'm not modelling CO₂ pipelines, I teach piano to church youth and play saxophone in choir — because systems thinking applies everywhere.</p>
+<section class="right" id="projects" data-pipe="air" data-side="right">
+  <h2>Smaller things, all of which do something</h2>
+  <ul class="tools">
+    <li>
+      <div><h3>The Geography of Preventable Death in England</h3><p class="year">2026</p></div>
+      <div><p>An analysis of official ONS data on 30 health conditions, by deprivation, ethnicity and region. In the most deprived areas, COPD mortality is 4.69 times the rate in the least deprived.</p>
+      <p class="links"><a href="https://je-ffdev.github.io/capstoneproject/">Open the dashboard</a><a href="https://github.com/je-ffdev/capstoneproject">Code</a></p></div>
+    </li>
+    <li>
+      <div><h3>CSV Analyzer</h3><p class="year">2026</p></div>
+      <div><p>Give it a folder of CSV files and it cleans, summarises and charts them, so you can skip to having opinions about the data.</p>
+      <p class="links"><a href="https://github.com/je-ffdev/Data-Analysis-Automation">Code</a></p></div>
+    </li>
+    <li>
+      <div><h3>CV Builder and Job Tracker</h3><p class="year">2026</p></div>
+      <div><p>Two browser apps with no sign-up. I built them in the same week. You can probably guess what else I was doing that week.</p>
+      <p class="links"><a href="https://je-ffdev.github.io/CV-Builder/">Open CV Builder</a><a href="https://je-ffdev.github.io/job-tracker/">Open Job Tracker</a></p></div>
+    </li>
+    <li>
+      <div><h3>Hardy Cross Simulator</h3><p class="year">2024</p></div>
+      <div><p>Solves flow in looped pipe networks. This website nearly made you use it before you could meet me. You're welcome.</p>
+      <p class="links"><a href="https://je-ffdev.github.io/Hardy-Cross/">Use it voluntarily</a><a href="https://github.com/je-ffdev/Hardy-Cross">Code</a></p></div>
+    </li>
+    <li>
+      <div><h3>Pipe Flow Calculator</h3><p class="year">2024</p></div>
+      <div><p>One pipe instead of a network, in metric or imperial. For people with boundaries.</p>
+      <p class="links"><a href="https://je-ffdev.github.io/Pipe-Simulator/">Open the calculator</a><a href="https://github.com/je-ffdev/Pipe-Simulator">Code</a></p></div>
+    </li>
+  </ul>
+</section>
+
+<section id="open-source" data-pipe="acid">
+  <h2>Open source, where patience is also a contribution</h2>
+  <div class="patches">
+    <div>
+      <h3>Django</h3>
+      <p>I wrote the documentation and tests for <code>ogrinfo()</code>, a GeoDjango function that had gone undocumented. I opened the pull request in June 2026 and it's still in review. We've grown close.</p>
+      <p class="links"><a href="https://github.com/django/django/pull/21443">Read the pull request</a></p>
     </div>
-    <div class="fade-in">
-      <div class="skills-grid">
-        <div class="skill-pill">Python & Data Analysis</div>
-        <div class="skill-pill">Aspen HYSYS</div>
-        <div class="skill-pill">Process Simulation</div>
-        <div class="skill-pill">Excel & VBA</div>
-        <div class="skill-pill">CCUS Research</div>
-        <div class="skill-pill">JavaScript</div>
-        <div class="skill-pill">Responsive Web Design</div>
-        <div class="skill-pill">Data Visualisation</div>
-        <div class="skill-pill">Technical Writing</div>
-        <div class="skill-pill">Leadership</div>
-        <div class="skill-pill">Google Data Analytics</div>
-        <div class="skill-pill">Energy Economics</div>
-      </div>
+    <div>
+      <h3>quicksave</h3>
+      <p>I offered to build a feature and got a "go for it". Twenty minutes later the maintainer had already built it. So I fixed two bugs in that version instead, and the fix got merged.</p>
+      <p class="links"><a href="https://github.com/qorexdevs/quicksave/pull/23">Read the fix</a></p>
     </div>
   </div>
 </section>
 
-<div class="full-divider"></div>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <p class="section-label fade-in">02 — Experience</p>
-  <h2 class="fade-in">Where theory met <em style="font-family:var(--serif);font-style:italic;color:var(--accent)">real systems</em></h2>
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="tl-date">Feb 2025 – Dec 2025</div>
-      <div class="tl-title">Researcher — CO₂ Pipeline Modelling</div>
-      <div class="tl-org">KNUST, Ghana</div>
-      <div class="tl-desc">Developing steady-state pipeline models to analyse CO₂ flow behaviour, pressure drop, and phase thermodynamics using Aspen HYSYS and Python. Linking outcomes directly to real-world CCUS infrastructure challenges.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="tl-date">Oct 2024 – Oct 2025</div>
-      <div class="tl-title">National Service Personnel — Export Control</div>
-      <div class="tl-org">Food and Drugs Authority, Tema Port, Ghana</div>
-      <div class="tl-desc">Designed and implemented an export tracking system that reduced illegal export activities by 48%. Regulated food, drug, and cosmetics exports at one of Ghana's busiest ports, developing skills in compliance systems and stakeholder coordination.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="tl-date">Jan 2024 – Sep 2024</div>
-      <div class="tl-title">Research Lead — Undergraduate Thesis</div>
-      <div class="tl-org">KNUST, Ghana</div>
-      <div class="tl-desc">Led a team of six in building a full steady-state Aspen HYSYS model of the Ghana Gas Processing Plant. Improved pentane recovery from 0% to 86% under optimised operating conditions. Co-authored a peer-reviewed publication in the Ghana Institution of Engineering journal.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="tl-date">May 2024 – Aug 2024</div>
-      <div class="tl-title">Research Assistant — Process Simulation</div>
-      <div class="tl-org">KNUST, Ghana</div>
-      <div class="tl-desc">Supervised students on natural gas processing plant simulation. Reinforced best practices in model setup, convergence, and result interpretation across multiple simulation projects.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="tl-date">Sep 2023 – Oct 2023</div>
-      <div class="tl-title">Operations Intern — Blending Plant</div>
-      <div class="tl-org">Tema Lube Oil Company Limited, Ghana</div>
-      <div class="tl-desc">Hands-on exposure to lubricant blending operations, filling and packaging lines, daily inventory tracking, and safety culture through toolbox talks with technicians.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="tl-date">May 2022 – Apr 2023</div>
-      <div class="tl-title">Peer Tutor — Python & Excel VBA</div>
-      <div class="tl-org">Petroleum Engineering Department, KNUST</div>
-      <div class="tl-desc">Tutored students in Python programming and Excel VBA for engineering applications. Organised weekend study sessions to support exam preparation across the department.</div>
-    </div>
+<section id="experience" data-pipe="oil">
+  <h2>The part with actual oil and gas in it</h2>
+  <dl class="jobs">
+    <div><dt>Feb to Dec 2025</dt><dd><h3>Researcher, CO₂ pipeline modelling</h3><p>KNUST, Ghana. Built steady-state models of CO₂ flow, pressure drop and phase behaviour in Aspen HYSYS and Python, for carbon capture and storage.</p></dd></div>
+    <div><dt>Oct 2024 to Oct 2025</dt><dd><h3>Export control, national service</h3><p>Food and Drugs Authority, Tema Port, Ghana. Designed and introduced an export tracking system that cut illegal exports by 48%. My first experience of ships with paperwork problems. Not my last.</p></dd></div>
+    <div><dt>Jan to Sep 2024</dt><dd><h3>Research lead, undergraduate thesis</h3><p>KNUST, Ghana. Led a team of six modelling the Ghana Gas Processing Plant, and took simulated pentane recovery from 0% to 86%. Starting from zero does help the graph. <a href="https://ghiejournal.com/index.php/jghie/article/view/338/84">Read the published paper</a></p></dd></div>
+    <div><dt>May to Aug 2024</dt><dd><h3>Research assistant, process simulation</h3><p>KNUST, Ghana. Supervised students simulating gas plants, including the delicate matter of getting a model to converge.</p></dd></div>
+    <div><dt>Sep to Oct 2023</dt><dd><h3>Operations intern</h3><p>Tema Lube Oil Company, Ghana. Worked across lubricant blending, filling, packaging and inventory, and led toolbox talks on the drum plant.</p></dd></div>
+    <div><dt>May 2022 to Apr 2023</dt><dd><h3>Peer tutor, Python and Excel VBA</h3><p>Petroleum Engineering Department, KNUST. Ran weekend study sessions that people attended on purpose.</p></dd></div>
+  </dl>
+  <div class="study">
+    <div><h3>Education</h3><ul>
+      <li>MSc Oil and Gas with Energy Management, University of East London</li>
+      <li>BSc Petroleum Engineering, KNUST, 2024. Second Class Honours, Upper Division</li>
+    </ul></div>
+    <div><h3>Certificates</h3><ul>
+      <li>Pandas, Kaggle, 2026</li>
+      <li><a href="https://www.freecodecamp.org/certification/jeffdev/foundational-c-sharp-with-microsoft">Foundational C#</a>, freeCodeCamp with Microsoft, 2024</li>
+      <li><a href="https://www.freecodecamp.org/certification/jeffdev/javascript-algorithms-and-data-structures">JavaScript Algorithms and Data Structures</a>, freeCodeCamp, 2023</li>
+      <li><a href="https://www.freecodecamp.org/certification/jeffdev/responsive-web-design">Responsive Web Design</a>, freeCodeCamp, 2023</li>
+    </ul></div>
   </div>
 </section>
 
-<div class="full-divider"></div>
-
-<!-- RESEARCH & PROJECTS -->
-<section id="research">
-  <p class="section-label fade-in">03 — Research & Projects</p>
-  <h2 class="fade-in">Building things that <em style="font-family:var(--serif);font-style:italic;color:var(--accent)">matter</em></h2>
-  <div class="projects-grid">
-
-    <a class="project-card fade-in" href="https://jbpjobtracker.netlify.app/" target="_blank">
-      <div class="project-icon">📋</div>
-      <div class="project-title">JBP Job Tracker</div>
-      <div class="project-desc">A clean, browser-based job application tracker built with HTML and JavaScript. Log applications, track statuses from Wishlist to Offer, monitor your response rate, and store salary estimates, notes, and job links — zero sign-up required.</div>
-      <div class="project-tags">
-        <span class="tag">HTML</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">Netlify</span>
-        <span class="tag tag-live">Live ↗</span>
-      </div>
-      <div class="project-link">https://github.com/je-ffdev/job-tracker</div>
-    </a>
-
-    <a class="project-card fade-in" href="https://jbpcvbuilder.netlify.app/" target="_blank">
-      <div class="project-icon">📄</div>
-      <div class="project-title">CV & Resume Builder</div>
-      <div class="project-desc">A fully guided, multi-template document builder supporting both Classic Resume and UK CV formats. Live preview, 6 templates, UK-specific fields, and one-click PDF download — no sign-up needed.</div>
-      <div class="project-tags">
-        <span class="tag">HTML</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">PDF Export</span>
-        <span class="tag tag-live">Live ↗</span>
-      </div>
-      <div class="project-link">https://github.com/je-ffdev/CV-Builder</div>
-    </a>
-
-    <a class="project-card fade-in" href="https://jbp-csv-analyzer.onrender.com/" target="_blank">
-      <div class="project-icon">🐍</div>
-      <div class="project-title">Data Analysis Automation</div>
-      <div class="project-desc">A Python-based toolkit for automating repetitive data analysis workflows. Scripts cover data cleaning, transformation, and reporting pipelines — making analysis reproducible across datasets.</div>
-      <div class="project-tags">
-        <span class="tag">Python</span>
-        <span class="tag">Automation</span>
-        <span class="tag">Data Analysis</span>
-         <span class="tag tag-live">Live ↗</span>
-      </div>
-      <div class="project-link">https://github.com/je-ffdev/Data-Analysis-Automation</div>
-    </a>
-
-    <div class="project-card fade-in">
-      <div class="project-icon">⚗️</div>
-      <div class="project-title">Pentane Stabilization — Ghana Gas Plant</div>
-      <div class="project-desc">Led a team of 6 to model the Ghana Gas Processing Plant in HYSYS. Improved pentane recovery from 0% to 86%. Published in the Ghana Institution of Engineering Journal.</div>
-      <div class="project-tags">
-        <span class="tag">HYSYS</span>
-        <span class="tag">Published</span>
-        <span class="tag">Team Lead</span>
-      </div>
+<section class="play" id="saxophone" data-pipe="gas">
+  <h2>And this is the saxophone</h2>
+  <p class="lead">Back in Ghana I played it in my church choir and taught piano to the young people there. I also like basketball, so the saxophone has been given extra duties.</p>
+  <div class="stage" id="stage">
+    <div class="controls">
+      <button class="button" id="play" type="button">Play a few notes</button>
+      <p id="said" aria-live="polite"></p>
     </div>
-
-    <div class="project-card fade-in">
-      <div class="project-icon">🗄️</div>
-      <div class="project-title">Export Tracking System</div>
-      <div class="project-desc">Designed and implemented a compliance tracking system at Tema Port that cut illegal export activities by 48% through improved process visibility and record-keeping.</div>
-      <div class="project-tags">
-        <span class="tag">Data Systems</span>
-        <span class="tag">Compliance</span>
-        <span class="tag">Impact: 48%↓</span>
-      </div>
+  </div>
+  <div class="piano">
+    <div>
+      <h3>A piano is not a pipe. I'm making an exception.</h3>
+      <p id="lesson" aria-live="polite">Go on, the keys work.</p>
     </div>
-
-    <div class="project-card fade-in">
-      <div class="project-icon">🔧</div>
-      <div class="project-title">Hardy-Cross Method — Web App</div>
-      <div class="project-desc">Built a web application implementing the Hardy-Cross method for fluid flow analysis in pipe networks, translating numerical methods directly into an interactive tool.</div>
-      <div class="project-tags">
-        <span class="tag">JavaScript</span>
-        <span class="tag">Fluid Mechanics</span>
-        <span class="tag">Web</span>
-      </div>
-    </div>
-
+    <div class="keys" id="keys" role="group" aria-label="Piano keys"></div>
   </div>
 </section>
 
-<div class="full-divider"></div>
+<div class="contact" id="contact">
+  <h2>Got a ship, a dataset or a pipe?</h2>
+  <p class="lead">I'm open to energy analytics, data and investment research roles, and to anyone who wants to try MARLIN on a real case.</p>
+  <a class="address" href="mailto:jeffdev.mgmt@gmail.com">jeffdev.mgmt@gmail.com</a>
+  <p class="links"><a href="https://www.linkedin.com/in/calebjeffery">LinkedIn</a><a href="https://github.com/je-ffdev">GitHub</a><a href="https://x.com/jbuildsprojects">X</a></p>
+</div>
+</main>
 
-<!-- EDUCATION -->
-<section id="education">
-  <p class="section-label fade-in">04 — Education</p>
-  <h2 class="fade-in">Foundations that <em style="font-family:var(--serif);font-style:italic;color:var(--accent)">compound</em></h2>
-  <div class="edu-grid fade-in">
-    <div class="edu-card">
-      <span class="edu-badge">Ongoing</span>
-      <div class="edu-degree">MSc Oil and Gas with Energy Management</div>
-      <div class="edu-school">University of East London · London, UK</div>
-      <div class="edu-detail">Energy management, sustainability, decarbonisation policy, and decision-making in the evolving global energy landscape.</div>
-    </div>
-    <div class="edu-card">
-      <span class="edu-badge">2024</span>
-      <div class="edu-degree">BSc Petroleum Engineering</div>
-      <div class="edu-school">KNUST · Kumasi, Ghana</div>
-      <div class="edu-detail">Second Class Honours (Upper Division). Thermodynamics, numerical methods, Python programming, reservoir engineering, and process simulation.</div>
-    </div>
-    <div class="edu-card">
-      <span class="edu-badge">Ongoing</span>
-      <div class="edu-degree">Google Data Analytics</div>
-      <div class="edu-school">Coursera</div>
-      <div class="edu-detail">Data cleaning, analysis, visualisation, SQL, R, and storytelling with data — grounded in real-world case studies.</div>
-    </div>
-    <div class="edu-card">
-      <span class="edu-badge">Certificate</span>
-      <div class="edu-degree">Data Analytics · Kaggle</div>
-      <div class="edu-school">Kaggle Learn</div>
-      <div class="edu-detail">Practical data analytics training covering Pandas, data visualisation, and machine learning fundamentals through hands-on exercises.</div>
-    </div>
-  </div>
-</section>
-
-<div class="full-divider"></div>
-
-<!-- CERTIFICATES -->
-<section id="certificates">
-  <p class="section-label fade-in">05 — Certificates & Credentials</p>
-  <h2 class="fade-in">Continuous learning, <em style="font-family:var(--serif);font-style:italic;color:var(--accent)">verified</em></h2>
-  <div class="cert-grid fade-in">
-
-    <div class="cert-card">
-      <div class="cert-header">
-        <div class="cert-badge kaggle">Kaggle</div>
-        <span class="cert-date">Mar 2026</span>
-      </div>
-      <div class="cert-title">Pandas</div>
-      <div class="cert-desc">Data manipulation and analysis with Python's Pandas library — DataFrames, indexing, grouping, and merging.</div>
-      <div class="cert-verified">✓ Verified</div>
-    </div>
-
-    <a class="cert-card" href="https://www.freecodecamp.org/certification/jeffdev/foundational-c-sharp-with-microsoft" target="_blank">
-      <div class="cert-header">
-        <div class="cert-badge fcc">freeCodeCamp</div>
-        <span class="cert-date">↗</span>
-      </div>
-      <div class="cert-title">Foundational C# with Microsoft</div>
-      <div class="cert-desc">Core C# programming concepts, object-oriented principles, and practical application development in partnership with Microsoft.</div>
-      <div class="cert-verified">✓ Verified · View certificate</div>
-    </a>
-
-    <a class="cert-card" href="https://www.freecodecamp.org/certification/jeffdev/responsive-web-design" target="_blank">
-      <div class="cert-header">
-        <div class="cert-badge fcc">freeCodeCamp</div>
-        <span class="cert-date">↗</span>
-      </div>
-      <div class="cert-title">Responsive Web Design</div>
-      <div class="cert-desc">HTML, CSS, Flexbox, CSS Grid, and accessibility-first design principles for building modern responsive web interfaces.</div>
-      <div class="cert-verified">✓ Verified · View certificate</div>
-    </a>
-
-    <a class="cert-card" href="https://www.freecodecamp.org/certification/jeffdev/javascript-algorithms-and-data-structures" target="_blank">
-      <div class="cert-header">
-        <div class="cert-badge fcc">freeCodeCamp</div>
-        <span class="cert-date">↗</span>
-      </div>
-      <div class="cert-title">JavaScript Algorithms & Data Structures</div>
-      <div class="cert-desc">ES6+, functional programming, OOP, algorithmic thinking, and core data structures in JavaScript.</div>
-      <div class="cert-verified">✓ Verified · View certificate</div>
-    </a>
-
-  </div>
-</section>
-
-<div class="full-divider"></div>
-
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-  <p class="section-label fade-in" style="justify-content:center; max-width:600px; margin:0 auto 1rem;">06 — Contact</p>
-  <h2 class="fade-in">Let's build something<br><em style="font-family:var(--serif);font-style:italic;color:var(--accent)">together</em></h2>
-  <p class="contact-sub fade-in">Open to investment research, energy analytics, and data roles.</p>
-  <div class="contact-links fade-in">
-    <a href="mailto:jeffdev.mgmt@gmail.com" class="btn btn-primary">jeffdev.mgmt@gmail.com</a>
-    <a href="https://www.linkedin.com/in/calebjeffery" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
-    <a href="https://ghiejournal.com/index.php/jghie/article/view/338/84" target="_blank" class="btn btn-outline">Publication ↗</a>
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 jbuildsprojects &nbsp;·&nbsp; Built with intention &nbsp;·&nbsp; London, UK</p>
-</footer>
+<footer><p>The pipe colours are borrowed from BS 1710, the British Standard for identifying pipelines: green for water, brown for oil, yellow ochre for gas. Breath is a gas, so the saxophone is compliant. Orange is for electrical services, so the basketball is not.</p></footer>
+</div>
 
 <script>
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx - 5 + 'px';
-    cursor.style.top = my - 5 + 'px';
-  });
-  function animRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx - 18 + 'px';
-    ring.style.top = ry - 18 + 'px';
-    requestAnimationFrame(animRing);
+(() => {
+  const page = document.getElementById('page'), svg = document.getElementById('pipe');
+  const sections = [...document.querySelectorAll('[data-pipe]')], stage = document.getElementById('stage');
+  const css = getComputedStyle(document.documentElement), colour = n => css.getPropertyValue('--' + n).trim();
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const INK = colour('ink');
+  let fluid, ball, net, scene, total = 0, now = 0, target = 0, frame = 0, shot = 0, landed = false;
+
+  const el = (tag, attrs, parent = svg) => {
+    const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return parent.appendChild(n);
+  };
+  const topOf = n => n.getBoundingClientRect().top - page.getBoundingClientRect().top;
+
+  // Polyline with rounded elbows
+  function route(p, r) {
+    let d = `M${p[0]}`;
+    for (let i = 1; i < p.length - 1; i++) {
+      const [a, b, c] = [p[i - 1], p[i], p[i + 1]];
+      const cut = (from, to) => {
+        const l = Math.hypot(to[0] - from[0], to[1] - from[1]), k = Math.min(r, l / 2) / (l || 1);
+        return [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k];
+      };
+      d += `L${cut(b, a)}Q${b} ${cut(b, c)}`;
+    }
+    return d + `L${p[p.length - 1]}`;
   }
-  animRing();
 
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
+  function saxophone(x, y, h, small) {
+    const r = small ? 52 : 80, w0 = small ? 10 : 16, wBend = small ? 24 : 36, wBell = small ? 62 : 98;
+    const down = h - r - wBend - 8, up = down * .52, arc = Math.PI * r, len = down + arc + up;
+    const left = [], right = [];
+    const at = s => {
+      if (s <= down) return [x, y + s, 0, 1];
+      if (s <= down + arc) { const a = (s - down) / r; return [x + r - r * Math.cos(a), y + down + r * Math.sin(a), Math.sin(a), Math.cos(a)]; }
+      return [x + 2 * r, y + down - (s - down - arc), 0, -1];
+    };
+    const width = s => s < down + arc ? w0 + (wBend - w0) * s / (down + arc) : wBend + (wBell - wBend) * ((s - down - arc) / up) ** 2.6;
+    for (let i = 0; i <= 160; i++) {
+      const s = len * i / 160, [cx, cy, tx, ty] = at(s), w = width(s);
+      left.push([cx + ty * w, cy - tx * w]); right.unshift([cx - ty * w, cy + tx * w]);
+    }
+    const bellY = y + down - up, bx = x + 2 * r;
+    el('path', { d: 'M' + left.concat(right).join('L') + 'Z', fill: colour('gas'), stroke: INK, 'stroke-width': 5, 'stroke-linejoin': 'round' });
+    el('ellipse', { cx: bx, cy: bellY, rx: wBell, ry: wBell * .2, fill: INK, stroke: INK, 'stroke-width': 5 });
+    el('ellipse', { cx: bx, cy: bellY + 3, rx: wBell * .78, ry: wBell * .11, fill: colour('oil') });
+    const rod = x - (small ? 5 : 8);
+    el('path', { d: `M${rod} ${y + down * .2}V${y + down * .95}`, stroke: INK, 'stroke-width': small ? 2.5 : 4, fill: 'none' });
+    const keys = [.24, .35, .46, .63, .75, .87];
+    keys.forEach((t, i) => {
+      const k = (small ? 8 : 12) + i * (small ? 1 : 1.7);
+      el('circle', { cx: x + 3, cy: y + down * t, r: k, fill: '#F6E3AE', stroke: INK, 'stroke-width': small ? 3 : 4 });
+    });
+    return [bx, bellY];
+  }
+
+  // Backboard and back of the rim go behind the ball; net and front of the rim go in front
+  function hoopBack(x, y, k) {
+    el('path', { d: `M${x} ${y - 20 * k}V${y + 330 * k}`, stroke: INK, 'stroke-width': 16 * k });
+    el('rect', { x: x - 100 * k, y: y - 138 * k, width: 200 * k, height: 138 * k, fill: '#fff', stroke: INK, 'stroke-width': 6 * k });
+    el('rect', { x: x - 36 * k, y: y - 74 * k, width: 72 * k, height: 54 * k, fill: 'none', stroke: INK, 'stroke-width': 5 * k });
+    el('path', { d: `M${x - 52 * k} ${y + 8 * k}a${52 * k} ${13 * k} 0 0 1 ${104 * k} 0`, fill: 'none', stroke: INK, 'stroke-width': 8 * k });
+  }
+  function hoopFront(x, y, k) {
+    net = el('g', {});
+    let d = '';
+    for (let i = 0; i <= 5; i++) {
+      const a = -48 + i * 19.2, b = -28 + i * 11.2;
+      if (i < 5) d += `M${a} 14L${b + 11.2} 88`;
+      if (i > 0) d += `M${a} 14L${b - 11.2} 88`;
+    }
+    el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 4 }, net);
+    net.base = `translate(${x} ${y}) scale(${k})`;
+    net.setAttribute('transform', net.base);
+    el('path', { d: `M${x - 52 * k} ${y + 8 * k}a${52 * k} ${13 * k} 0 0 0 ${104 * k} 0`, fill: 'none', stroke: '#C8502A', 'stroke-width': 9 * k, 'stroke-linecap': 'round' });
+  }
+  function makeBall(r) {
+    ball = el('g', {});
+    el('circle', { r, fill: '#E98336', stroke: INK, 'stroke-width': r * .16 }, ball);
+    const q = r * .72;
+    el('path', { d: `M${-r} 0H${r}M0 ${-r}V${r}M${-q} ${-q}Q${-r * .1} 0 ${-q} ${q}M${q} ${-q}Q${r * .1} 0 ${q} ${q}`, fill: 'none', stroke: INK, 'stroke-width': r * .11 }, ball);
+    ball.r = r;
+  }
+  const place = (x, y, turn, size = 1) => { ball.style.display = ''; ball.setAttribute('transform', `translate(${x} ${y}) rotate(${turn}) scale(${size})`); };
+  const hide = () => { ball.style.display = 'none'; };
+
+  // Out of the bell, through the net, two bounces
+  function shoot() {
+    cancelAnimationFrame(shot);
+    landed = false;
+    const { bell: [x0, y0], rim: [x1, y1], floor, k } = scene, start = performance.now();
+    const peak = Math.min(y0, y1) - 150 * k, up = y0 - peak, dn = y1 - peak;
+    const T = 1150, split = Math.sqrt(up) / (Math.sqrt(up) + Math.sqrt(dn));
+    const rest = floor - ball.r, gone = Math.sqrt((rest - y1) / dn) * T * (1 - split);
+    const finish = () => { landed = true; shot = 0; place(x1, rest, 200); net.setAttribute('transform', net.base); };
+    if (still.matches) return finish();
+    const tick = t => {
+      const e = t - start, f = e / T;
+      if (f < 1) {
+        const y = f < split ? peak + up * ((split - f) / split) ** 2 : peak + dn * ((f - split) / (1 - split)) ** 2;
+        place(x0 + (x1 - x0) * f, y, f * 420, Math.min(1, .45 + f * 4));
+      } else {
+        const swish = Math.max(0, 1 - (e - T) / 450);
+        net.setAttribute('transform', `${net.base} scale(1 ${1 + .28 * swish * Math.sin((e - T) / 55)})`);
+        const g = (e - T) / gone;
+        if (g < 1) place(x1, y1 + (rest - y1) * (.35 * g + .65 * g * g), 420 + g * 90);
+        else {
+          const b = e - T - gone;
+          if (b > 800) return finish();
+          const h = b < 500 ? 70 * k * 4 * (b / 500) * (1 - b / 500) : 20 * k * 4 * ((b - 500) / 300) * (1 - (b - 500) / 300);
+          place(x1, rest - h, 510 + b * .06);
+        }
+      }
+      shot = requestAnimationFrame(tick);
+    };
+    shot = requestAnimationFrame(tick);
+  }
+
+  function draw() {
+    cancelAnimationFrame(shot); shot = 0;
+    svg.textContent = '';
+    const W = page.clientWidth, small = matchMedia('(max-width: 820px)').matches;
+    const pw = small ? 16 : 30, inset = small ? 26 : 66, drop = small ? 46 : 80, r = small ? 26 : 56;
+    const xs = sections.map(s => !small && s.dataset.side === 'right' ? W - inset : inset);
+    const tops = sections.map(topOf), saxY = topOf(stage), saxH = small ? 420 : 620;
+    const edge = (document.documentElement.clientWidth + W) / 2 + 40;
+    const entry = tops[0] - (small ? 50 : 70);
+    const runs = [], flanges = [];
+    let pts = [[edge, entry], [xs[0], entry]];
+    sections.forEach((s, i) => {
+      if (i === sections.length - 1) { pts.push([xs[i], saxY + 4]); runs.push([pts, s.dataset.pipe]); return; }
+      const y = tops[i + 1];
+      if (xs[i + 1] !== xs[i]) {
+        pts.push([xs[i], y], [xs[i + 1], y]);
+        pts.push([xs[i + 1], y + drop]);
+      } else pts.push([xs[i], y + drop]);
+      const end = pts[pts.length - 1];
+      runs.push([pts, s.dataset.pipe]); flanges.push(end); pts = [end];
+    });
+    for (const [p] of runs) el('path', { d: route(p, r), fill: 'none', stroke: INK, 'stroke-width': pw + 10 });
+    for (const [p, c] of runs) el('path', { d: route(p, r), fill: 'none', stroke: colour(c), 'stroke-width': pw });
+    const all = runs.flatMap(([p], i) => i ? p.slice(1) : p);
+    fluid = el('path', { d: route(all, r), fill: 'none', stroke: '#fff', 'stroke-opacity': .72, 'stroke-width': pw * .3, 'stroke-linecap': 'round' });
+    total = fluid.getTotalLength();
+    const k = small ? .56 : 1, rim = [W - (small ? 78 : 170), saxY + (small ? 150 : 250)];
+    const bell = saxophone(xs[xs.length - 1], saxY, saxH, small);
+    scene = { bell, rim, k, start: edge - W + (small ? 60 : 190), floor: saxY + saxH - 6 };
+    flanges.push([xs[xs.length - 1], saxY]);
+    for (const [x, y] of flanges) el('rect', { x: x - pw * .95, y: y - pw * .24, width: pw * 1.9, height: pw * .48, fill: INK });
+    hoopBack(...rim, k);
+    makeBall(small ? 17 : 29);
+    hoopFront(...rim, k);
+    fluid.setAttribute('stroke-dasharray', `${total} ${total}`);
+    aim(); now = target;
+    if (landed && target >= total - 2) place(rim[0], scene.floor - ball.r, 200); else { landed = false; fill(); }
+  }
+
+  // The ball follows the reader down the page
+  function aim() {
+    const y = innerHeight * .62 - page.getBoundingClientRect().top;
+    let a = 0, b = total;
+    for (let i = 0; i < 16; i++) { const m = (a + b) / 2; fluid.getPointAtLength(m).y < y ? a = m : b = m; }
+    target = Math.max(a, scene.start);
+  }
+  function fill() {
+    fluid.setAttribute('stroke-dashoffset', total - now);
+    if (now < total - 2) {
+      cancelAnimationFrame(shot); shot = 0; landed = false;
+      const p = fluid.getPointAtLength(now);
+      place(p.x, p.y, now / ball.r * 30);
+    } else if (!shot && !landed) {
+      const top = page.getBoundingClientRect().top;
+      if (top + scene.bell[1] + 60 < innerHeight && top + scene.rim[1] + 100 * scene.k < innerHeight) shoot(); else hide();
+    }
+  }
+  function step() {
+    now += (target - now) * .14;
+    if (Math.abs(target - now) < 1) { now = target; frame = 0; } else frame = requestAnimationFrame(step);
+    fill();
+  }
+  addEventListener('scroll', () => {
+    aim();
+    if (still.matches) { now = target; fill(); } else if (!frame) frame = requestAnimationFrame(step);
+  }, { passive: true });
+  new ResizeObserver(draw).observe(page);
+  document.fonts?.ready.then(draw);
+
+  // A short original phrase on a synthetic reed
+  const button = document.getElementById('play'), said = document.getElementById('said');
+  const lines = ['Nothing but net. It goes in every time, because I wrote the physics.', 'That was a browser pretending to be a saxophone. In person I sound better. My real shooting percentage is private.', 'The neighbours have asked you to stop.'];
+  let ctx, plays = 0;
+  const audio = () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); return ctx; };
+  button.addEventListener('click', () => {
+    audio();
+    button.disabled = true;
+    const notes = [[220, .22], [261.6, .22], [293.7, .34], [329.6, .16], [293.7, .22], [261.6, .22], [196, .3], [220, .95]];
+    let t = ctx.currentTime + .05;
+    for (const [f, d] of notes) {
+      const o = ctx.createOscillator(), v = ctx.createOscillator(), vg = ctx.createGain(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(f * .965, t); o.frequency.exponentialRampToValueAtTime(f, t + .06);
+      v.frequency.value = 5.2; vg.gain.value = d > .5 ? f * .012 : 0; v.connect(vg).connect(o.frequency);
+      lp.type = 'lowpass'; lp.Q.value = 3; lp.frequency.setValueAtTime(500, t); lp.frequency.linearRampToValueAtTime(1700, t + .07);
+      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.13, t + .035); g.gain.setValueAtTime(.13, t + d * .75); g.gain.linearRampToValueAtTime(.0001, t + d);
+      o.connect(lp).connect(g).connect(ctx.destination);
+      o.start(t); v.start(t); o.stop(t + d); v.stop(t + d); t += d;
+    }
+    setTimeout(() => { now = target = total; fluid.setAttribute('stroke-dashoffset', 0); shoot(); }, 1500);
+    setTimeout(() => { said.textContent = lines[Math.min(plays++, lines.length - 1)]; button.disabled = false; }, (t - ctx.currentTime) * 1000 + 400);
   });
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll('.fade-in, .timeline-item').forEach(el => observer.observe(el));
+  const keys = document.getElementById('keys'), lesson = document.getElementById('lesson');
+  const whites = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16], names = ['C', 'C sharp', 'D', 'D sharp', 'E', 'F', 'F sharp', 'G', 'G sharp', 'A', 'A sharp', 'B'];
+  let played = [];
+  function press(key, semitone) {
+    const c = audio(), t = c.currentTime, f = 261.63 * 2 ** (semitone / 12);
+    [[1, .2], [2, .07], [3, .03], [4, .012]].forEach(([n, level]) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.frequency.value = f * n;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(level, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + 1.5 / n);
+      o.connect(g).connect(c.destination); o.start(t); o.stop(t + 1.6);
+    });
+    key.classList.add('on'); setTimeout(() => key.classList.remove('on'), 180);
+    played.push(semitone);
+    if (played.slice(-7).join() === '4,2,0,2,4,4,4') lesson.textContent = 'Mary Had a Little Lamb, unprompted. My old students would be proud.';
+    else if (played.length === 1) lesson.textContent = 'Good. Now the other nine fingers.';
+    else if (played.length === 14) lesson.textContent = "Everyone starts like this. Try E D C D E E E.";
+  }
+  for (let n = 0; n <= 16; n++) {
+    const key = document.createElement('button'), i = whites.indexOf(n);
+    key.type = 'button';
+    key.className = i < 0 ? 'black' : 'white';
+    key.setAttribute('aria-label', names[n % 12] + (n > 11 ? ', high' : ''));
+    if (i < 0) key.style.left = whites.filter(w => w < n).length * 10 + '%';
+    key.addEventListener('click', () => press(key, n));
+    keys.append(key);
+  }
+})();
 </script>
 </body>
 </html>
